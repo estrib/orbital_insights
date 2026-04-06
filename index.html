@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orbital Insights</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#06070b;
+  --bg2:#0c0e14;
+  --fg:#e8e6e1;
+  --fg2:#9a978f;
+  --accent:#4fc3f7;
+  --gold:#c9a84c;
+  --gold2:#e0c068;
+  --serif:'Instrument Serif',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+body::after{
+  content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--fg2);border-radius:2px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:1.5rem 3rem;
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(6,7,11,0.75);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.logo{font-family:var(--serif);font-size:1.3rem;letter-spacing:0.02em;color:var(--fg)}
+.logo span{color:var(--gold)}
+nav ul{list-style:none;display:flex;gap:2.5rem;align-items:center}
+nav a{color:var(--fg2);text-decoration:none;font-size:0.8rem;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.3s}
+nav a:hover{color:var(--fg)}
+
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  position:relative;overflow:hidden;
+}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{filter:brightness(0.35) saturate(0.85)}
+.hero-bg::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(100deg,rgba(6,7,11,0.93) 0%,rgba(6,7,11,0.6) 45%,rgba(6,7,11,0.15) 100%);
+}
+.hero-content{
+  position:relative;z-index:1;padding:8rem 3rem 4rem;max-width:700px;
+}
+.hero-eyebrow{
+  font-family:var(--mono);font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:2rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--gold)}
+.hero h1{
+  font-family:var(--serif);font-size:clamp(2.8rem,6.5vw,5rem);line-height:1.05;
+  font-weight:400;margin-bottom:1.5rem;
+}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero-sub{
+  font-size:1.15rem;color:var(--fg2);line-height:1.75;
+  margin-bottom:2.5rem;font-weight:300;max-width:520px;
+}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:1rem 0;color:var(--fg2);text-decoration:none;
+  font-size:0.85rem;letter-spacing:0.06em;text-transform:uppercase;transition:color 0.3s;
+}
+.btn-ghost:hover{color:var(--fg)}
+
+.section-label{
+  font-family:var(--mono);font-size:0.68rem;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1rem;display:flex;align-items:center;gap:1rem;
+}
+.section-label::before{content:'';width:24px;height:1px;background:var(--gold)}
+
+.market{padding:7rem 3rem;position:relative}
+.market::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.06) 20%,rgba(255,255,255,0.06) 80%,transparent);
+}
+.market-inner{max-width:680px}
+.market-inner h2{
+  font-family:var(--serif);font-size:clamp(2rem,3.5vw,2.8rem);font-weight:400;
+  line-height:1.15;margin-bottom:1.5rem;
+}
+.market-inner p{color:var(--fg2);font-weight:300;line-height:1.8;margin-bottom:1.5rem;font-size:1.02rem}
+.big-stat{font-family:var(--serif);font-size:3.8rem;color:var(--gold);line-height:1;margin-bottom:0.5rem}
+.big-stat-label{font-size:0.78rem;color:var(--fg2);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:2rem}
+
+.products{background:var(--bg2);padding:7rem 3rem}
+.products-header{text-align:center;margin-bottom:5rem}
+.products-header .section-label{justify-content:center}
+.products-header .section-label::before{display:none}
+.products-header h2{
+  font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);font-weight:400;
+  line-height:1.15;margin-bottom:1rem;
+}
+.products-header p{color:var(--fg2);max-width:540px;margin:0 auto;font-weight:300}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.04)}
+.prod-card{
+  background:var(--bg2);padding:3rem 2.5rem;transition:all 0.4s;
+}
+.prod-card:hover{background:rgba(255,255,255,0.02)}
+.prod-num{font-family:var(--mono);font-size:0.65rem;color:var(--gold);letter-spacing:0.15em;margin-bottom:1.5rem}
+.prod-card h3{font-family:var(--serif);font-size:1.6rem;font-weight:400;margin-bottom:1rem}
+.prod-card p{color:var(--fg2);font-size:0.92rem;font-weight:300;line-height:1.75}
+
+.split{display:grid;grid-template-columns:1fr 1fr}
+.split-panel{padding:5rem 3rem}
+.split-left{background:var(--bg);border-right:1px solid rgba(255,255,255,0.04)}
+.split-right{background:var(--bg2)}
+.split-panel h3{font-family:var(--serif);font-size:1.8rem;font-weight:400;margin-bottom:1.5rem;line-height:1.25}
+.split-panel p{color:var(--fg2);font-weight:300;line-height:1.8;font-size:0.95rem}
+.split-panel ul{list-style:none;margin-top:1.5rem}
+.split-panel li{
+  padding:0.75rem 0;border-bottom:1px solid rgba(255,255,255,0.04);
+  color:var(--fg2);font-weight:300;font-size:0.92rem;display:flex;gap:0.75rem;align-items:baseline;
+}
+.split-panel li::before{content:'→';color:var(--gold);font-size:0.8rem;flex-shrink:0}
+
+.cta-section{
+  text-align:center;padding:8rem 3rem;position:relative;overflow:hidden;
+}
+.cta-section::before{
+  content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:800px;height:800px;
+  background:radial-gradient(circle,rgba(201,168,76,0.05) 0%,transparent 60%);pointer-events:none;
+}
+.cta-section h2{
+  font-family:var(--serif);font-size:clamp(2.2rem,4.5vw,3.5rem);font-weight:400;
+  line-height:1.1;margin-bottom:1.5rem;
+}
+.cta-section h2 em{font-style:italic;color:var(--accent)}
+.cta-section p{color:var(--fg2);max-width:480px;margin:0 auto 3rem;font-weight:300;font-size:1.05rem;line-height:1.7}
+.cta-form{display:flex;gap:0;max-width:440px;margin:0 auto}
+.cta-form input{
+  flex:1;padding:1rem 1.2rem;background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);border-right:none;color:var(--fg);
+  font-family:var(--sans);font-size:0.9rem;outline:none;border-radius:2px 0 0 2px;
+}
+.cta-form input::placeholder{color:var(--fg2)}
+.cta-form input:focus{border-color:var(--gold)}
+.cta-form button{
+  padding:1rem 2rem;background:var(--gold);color:var(--bg);
+  border:1px solid var(--gold);font-family:var(--sans);font-weight:600;
+  font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;
+  cursor:pointer;transition:all 0.3s;border-radius:0 2px 2px 0;white-space:nowrap;
+}
+.cta-form button:hover{background:var(--gold2)}
+.cta-confirm{
+  display:none;margin-top:1.5rem;
+  font-family:var(--mono);font-size:0.8rem;color:var(--gold);
+}
+
+footer{
+  padding:3rem;border-top:1px solid rgba(255,255,255,0.04);text-align:center;
+}
+footer p{color:var(--fg2);font-size:0.75rem}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.hero-eyebrow{animation:fadeUp 0.8s ease both;animation-delay:0.2s}
+.hero h1{animation:fadeUp 0.8s ease both;animation-delay:0.4s}
+.hero-sub{animation:fadeUp 0.8s ease both;animation-delay:0.6s}
+.hero-actions{animation:fadeUp 0.8s ease both;animation-delay:0.8s}
+.particles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.particle{position:absolute;width:2px;height:2px;background:var(--accent);border-radius:50%;opacity:0;animation:float 10s infinite}
+@keyframes float{0%{opacity:0;transform:translateY(100vh)}10%{opacity:0.25}90%{opacity:0.25}100%{opacity:0;transform:translateY(-10vh)}}
+
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}
+  nav ul{display:none}
+  .hero-content,section,.market,.products,.cta-section,.split-panel{padding-left:1.5rem;padding-right:1.5rem}
+  .prod-grid{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .split-left{border-right:none;border-bottom:1px solid rgba(255,255,255,0.04)}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Orbital Insights<span>.</span></div>
+  <ul>
+    <li><a href="#opportunity">Opportunity</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#contact">Connect</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg">
+    <img src="hero.png" alt="Satellite network orbiting Earth">
+  </div>
+  <div class="particles">
+    <div class="particle" style="left:15%;animation-delay:0s"></div>
+    <div class="particle" style="left:35%;animation-delay:2s"></div>
+    <div class="particle" style="left:55%;animation-delay:4s"></div>
+    <div class="particle" style="left:75%;animation-delay:1s"></div>
+    <div class="particle" style="left:90%;animation-delay:3s"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Space Sector Intelligence</div>
+    <h1>The space economy needs <em>smarter capital</em></h1>
+    <p class="hero-sub">We give investors the analytical infrastructure to evaluate risk, map innovation, and find competitive advantage across the commercial space sector.</p>
+    <div class="hero-actions" style="animation:fadeUp 0.8s ease both;animation-delay:0.8s">
+      <a href="#contact" class="btn-ghost">Get in Touch ↓</a>
+    </div>
+  </div>
+</section>
+
+<section class="market" id="opportunity">
+  <div class="market-inner">
+    <div class="section-label">The Opportunity</div>
+    <div class="big-stat">$630B+</div>
+    <div class="big-stat-label">Global Space Economy (2024)</div>
+    <h2>Capital is flooding in. Intelligence hasn't kept up.</h2>
+    <p>Institutional investors are allocating billions to space, but making decisions with tools built for terrestrial industries. Generic ESG providers can't evaluate orbital debris risk. Generalist consultancies can't map the technology spillovers that make space uniquely productive.</p>
+    <p>We built the intelligence layer that's missing.</p>
+  </div>
+</section>
+
+<section class="products" id="products">
+  <div class="products-header">
+    <div class="section-label">What We Build</div>
+    <h2>Three intelligence products. One sector focus.</h2>
+    <p>Everything an investor needs to evaluate space companies with the same rigor applied to any other asset class.</p>
+  </div>
+  <div class="prod-grid">
+    <div class="prod-card">
+      <div class="prod-num">01</div>
+      <h3>ESG Quality Scoring</h3>
+      <p>AI-powered sustainability analysis purpose-built for the space sector. We score what generic providers miss: orbital debris, spectrum governance, launch emissions, and dual-use technology oversight.</p>
+    </div>
+    <div class="prod-card">
+      <div class="prod-num">02</div>
+      <h3>Technology Spillover Mapping</h3>
+      <p>Research network analysis showing how space R&D creates value in adjacent sectors. We quantify the innovation externalities that make space a uniquely productive investment domain.</p>
+    </div>
+    <div class="prod-card">
+      <div class="prod-num">03</div>
+      <h3>Patent Landscape Intelligence</h3>
+      <p>Competitive mapping of patent clusters and technology convergence across the space sector. We identify white-space opportunities and emerging moats for strategic allocation.</p>
+    </div>
+  </div>
+</section>
+
+<div class="split">
+  <div class="split-panel split-left">
+    <div class="section-label">The Problem</div>
+    <h3>Investors are flying blind</h3>
+    <p>The space economy has outgrown the analytical tools available to its investors.</p>
+    <ul>
+      <li>ESG providers use terrestrial frameworks for an orbital industry</li>
+      <li>No systematic view of space-specific material risks</li>
+      <li>Billions in technology spillovers are invisible to capital allocators</li>
+      <li>Patent landscapes are fragmented and opaque</li>
+    </ul>
+  </div>
+  <div class="split-panel split-right">
+    <div class="section-label">Our Edge</div>
+    <h3>Academic rigor, built for speed</h3>
+    <p>Years of dedicated research. An AI pipeline that turns it into a scalable product.</p>
+    <ul>
+      <li>ESG framework designed specifically for space industry materiality</li>
+      <li>AI pipeline for continuous monitoring of company disclosures</li>
+      <li>Research on cross-sector technology spillovers from space exploration</li>
+      <li>Coverage across Earth Observation, Comms, Launch, and Multi-Domain verticals</li>
+    </ul>
+  </div>
+</div>
+
+<section class="cta-section" id="contact">
+  <h2>Ready to invest in space <em>intelligently?</em></h2>
+  <p>We're opening early conversations with investors, accelerators, and strategic partners.</p>
+  <div class="cta-form">
+    <input type="email" id="emailInput" placeholder="your@email.com">
+    <button onclick="submitEmail()">Submit</button>
+  </div>
+  <div class="cta-confirm" id="confirm">Thanks! We'll be in touch.</div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Orbital Insights</p>
+</footer>
+
+<script>
+function submitEmail(){
+  var e=document.getElementById('emailInput').value;
+  if(!e||e.indexOf('@')<1)return;
+  var s='Orbital Insights Inquiry';
+  var b='Hi, I\'d like to learn more about Orbital Insights.%0A%0AMy email: '+encodeURIComponent(e);
+  var a='ericstribling'+'@'+'gmail.com';
+  window.location.href='mail'+'to:'+a+'?subject='+encodeURIComponent(s)+'&body='+b;
+  document.getElementById('confirm').style.display='block';
+  document.getElementById('emailInput').value='';
+}
+document.getElementById('emailInput').addEventListener('keydown',function(ev){
+  if(ev.key==='Enter')submitEmail();
+});
+</script>
+
+</body>
+</html>
